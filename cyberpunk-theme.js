@@ -1,7 +1,7 @@
 // AppForge immersive theme engine. Visual-only; never changes installation data.
 (() => {
  const picker=document.querySelector('#themePicker');if(!picker)return;
- const themes=['cyberpunk','gta','minecraft','league','apex','siege','cod'];
+ const themes=['cyberpunk','gta','minecraft','league','apex','siege','cod','kfir'];
  const config={
  default:['APPFORGE / COMMAND CENTER','Build your perfect setup','Curated tools. One smooth install.'],
  cyberpunk:['NIGHT CITY // SYSTEM ONLINE','Upgrade your cyberdeck','Neon software drops. Zero corpo bloat.'],
@@ -12,7 +12,9 @@
  siege:['RAINBOW SIX // OPERATIONS','Prepare your tactical kit','Select your utilities. Secure your setup.'],
  cod:['CALL OF DUTY // LOADOUT','Deploy your ultimate setup','Mission ready. Your tools. Your choice.']
  };
+ config.kfir=['KFIR // ALL PINK','Everything looks better in pink','Pink apps. Pink buttons. Pink everything.'];
  const themeExtras={
+ kfir:{tag:'KFIR',action:'GO PINK',icon:'♥',meter:'PINK LEVEL'},
  cyberpunk:{tag:'NEON GRID',action:'JACK IN',icon:'◈',meter:'CYBERDECK STATUS'},
  gta:{tag:'VICE CITY',action:'START YOUR EMPIRE',icon:'✦',meter:'GARAGE STATUS'},
  minecraft:{tag:'OVERWORLD',action:'START CRAFTING',icon:'▣',meter:'CRAFTING PROGRESS'},
