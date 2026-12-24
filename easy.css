@@ -40,7 +40,7 @@
 .easy .style-btn[data-theme=apex]{--a:#f0443a;--b:#efe9df}
 .easy .style-btn[data-theme=siege]{--a:#ffc845;--b:#24445a}
 .easy .style-btn[data-theme=cod]{--a:#a5d96a;--b:#3a4a30}
-.easy .style-btn[data-theme=kfir]{--a:#f2becd;--b:#fcebf0;font-size:15px}
+.easy .style-btn[data-theme=kfir]{--a:#f2becd;--b:#fcebf0}
 .easy .quick-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .easy .quick-presets>span{font-size:14px;color:var(--text);margin-right:4px}
 .easy .preset-btn{height:40px;padding:0 16px;font-size:14px;font-weight:600;color:var(--text);border-radius:20px}
