@@ -74,9 +74,9 @@ jobs:
         run: |
           $ids='Helix.Helix,Giorgiotani.Peazip,voidtools.Everything,PuTTY.PuTTY,VideoLAN.VLC,Notepad++.Notepad++'.Split(',')
           $log=Join-Path $env:LOCALAPPDATA 'AppForge/history.log'
-          function Clean { foreach($i in $ids){ winget uninstall --id $i -e --silent --disable-interactivity --accept-source-agreements 2>&1 | Out-Null } }
+          function Reset-Apps { foreach($i in $ids){ winget uninstall --id $i -e --silent --disable-interactivity --accept-source-agreements 2>&1 | Out-Null } }
           function Bench($name,$src) {
-            Clean; Remove-Item $log -ErrorAction SilentlyContinue
+            Reset-Apps; Remove-Item $log -ErrorAction SilentlyContinue
             $d=Join-Path $env:RUNNER_TEMP ([guid]::NewGuid()); New-Item -ItemType Directory $d | Out-Null
             $exe=Join-Path $d 'AppForge-AIAAIAACBBAAAAAAAAAAAAAAAEAA.exe'; Copy-Item $src $exe
             $t=[Diagnostics.Stopwatch]::StartNew(); $p=Start-Process $exe -PassThru
