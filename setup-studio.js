@@ -107,7 +107,7 @@ function refresh(){
   const tag=document.createElement('span');tag.className='studio-pill'+(category(app,platform)==='manual'?' manual':'');tag.textContent=app.name+(category(app,platform)==='manual'?' · Manual':'');tags.appendChild(tag);
  }
  if(a.length>14){const tag=document.createElement('span');tag.className='studio-pill';tag.textContent='+'+(a.length-14);tags.appendChild(tag)}
- if(!a.length){const tag=document.createElement('span');tag.textContent='Select apps from the catalog below.';tags.appendChild(tag)}
+ if(!a.length){const tag=document.createElement('span');tag.textContent='No apps selected yet.';tags.appendChild(tag)}
  $('studioPreview').textContent=platform==='windows'?windowsScript(apps,current(),$('studioAction').value).content:'Select Windows for a PowerShell preview.';
 }
 function markChecks(){
@@ -151,11 +151,12 @@ function setup(){
  '<div class="studio-hint"><strong>Already have a PC with apps installed?</strong><p>Run this in PowerShell to export a Winget list, then import the file above.</p>',
  '<code>winget export -o "$env:USERPROFILE\\Desktop\\winget-apps.json" --accept-source-agreements</code>',
  '<button id="studioWinget" type="button">Copy Winget export command</button></div></article></div>',
- '<details class="studio-check" open><summary>03 · Before-formatting checklist <small id="studioChecksTotal"></small></summary>',
+ '<details class="studio-check"><summary>03 · Before-formatting checklist <small id="studioChecksTotal"></small></summary>',
  '<div id="studioChecks"></div><p>These checkboxes are reminders, not an automatic system check. Copy your app profile and personalized EXE to USB; installations require internet.</p></details>',
  '<p class="studio-feedback" id="studioFeedback" role="status" aria-live="polite"></p>'
  ].join('');
- target.parentNode.insertBefore(area,target);
+ const mount=$('studioMount');
+ if(mount)mount.appendChild(area);else target.parentNode.insertBefore(area,target);
  $('studioSave').onclick=()=>{
   const p=profile();if(!p.apps.length)return message('Choose some apps first.',true);
   const list=saved(),idx=list.findIndex(x=>x.name===p.name&&x.platform===p.platform);

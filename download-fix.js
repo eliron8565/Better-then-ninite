@@ -139,7 +139,7 @@
   // Download a complete, readable shell script for the current Linux selection.
   function wireLinuxExport(){
     const target=document.querySelector('.dialog-actions');if(!target||document.querySelector('#downloadLinuxCommands'))return;
-    const button=document.createElement('button');button.type='button';button.id='downloadLinuxCommands';button.className='command-copy';button.textContent='⬇ Download Linux install script (.sh)';
+    const button=document.createElement('button');button.type='button';button.id='downloadLinuxCommands';button.className='command-copy';button.textContent='Download install script (.sh)';
     button.addEventListener('click',()=>{
       if(platform!=='linux')return;
       const chosen=availableApps().filter(a=>selected.has(a.key));
@@ -153,6 +153,6 @@
     refresh();
   }
   function wireCommand(){wireLinuxExport();const mgr=document.querySelector('#linuxPackageManager');if(mgr&&!mgr.dataset.wired){mgr.dataset.wired='1';mgr.addEventListener('change',refreshCommand);}const copy=document.querySelector('#copyInstallCommand');if(copy&&!copy.dataset.wired){copy.dataset.wired='1';copy.addEventListener('click',async()=>{refreshCommand();const text=document.querySelector('#installCommand')?.textContent||'';if(!text||text.startsWith('No compatible'))return;try{await navigator.clipboard.writeText(text);const old=copy.textContent;copy.textContent='✓ Copied';setTimeout(()=>copy.textContent=old,1600)}catch{alert('Could not copy automatically.')}})}const review=document.querySelector('#reviewButton');if(review&&!review.dataset.commandWired){review.dataset.commandWired='1';review.addEventListener('click',()=>setTimeout(refreshCommand,0))}}
-  function wire(){const old=document.querySelector('#downloadScript');if(!old||old.dataset.nativeDownload==='1'){wireCommand();return}const button=old.cloneNode(true);button.dataset.nativeDownload='1';old.replaceWith(button);button.addEventListener('click',async()=>{const chosen=availableApps().filter(a=>selected.has(a.key));if(!chosen.length)return;const oldText=button.textContent;button.disabled=true;button.textContent=platform==='windows'?'Downloading AppForge…':'Preparing AppForge…';try{if(platform==='windows')await downloadWindows(chosen);else if(platform==='linux')await downloadLinux(chosen);else await downloadMac(chosen)}catch(e){alert(`AppForge: ${e.message}`)}finally{button.disabled=false;button.textContent=oldText}});wireCommand()}
+  function wire(){const old=document.querySelector('#downloadScript');if(!old||old.dataset.nativeDownload==='1'){wireCommand();return}const button=old.cloneNode(true);button.dataset.nativeDownload='1';old.replaceWith(button);button.addEventListener('click',async()=>{const chosen=availableApps().filter(a=>selected.has(a.key));if(!chosen.length)return;const oldText=button.textContent;button.disabled=true;button.textContent=platform==='windows'?'Downloading AppForge…':'Preparing AppForge…';try{if(platform==='windows')await downloadWindows(chosen);else if(platform==='linux')await downloadLinux(chosen);else await downloadMac(chosen);document.dispatchEvent(new CustomEvent('appforge:downloaded'))}catch(e){alert(`AppForge: ${e.message}`)}finally{button.disabled=false;button.textContent=oldText}});wireCommand()}
   wire();
 })();

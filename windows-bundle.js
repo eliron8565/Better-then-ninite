@@ -35,11 +35,11 @@ function install(){
   if(!host||document.getElementById('downloadWindowsBundle'))return;
   const btn=document.createElement('button');
   btn.id='downloadWindowsBundle';btn.type='button';btn.className='command-copy';
-  btn.textContent='⬇ ZIP + setup JSON (recommended)';
+  btn.textContent='Download as ZIP';
   btn.title='Preserves the EXE and stores your app choices in a verified manifest; requires internet after formatting.';
   const info=document.createElement('small');info.id='bundleStatus';info.setAttribute('role','status');info.setAttribute('aria-live','polite');
   info.style.cssText='display:block;width:100%;padding:5px 2px;color:var(--muted,#94adbf);';
-  info.textContent='Optional: download an unchanged EXE with a matching JSON app list. Extract both files into one folder.';
+  info.textContent='Your app list is kept in a separate file, so renaming the installer is safe. Extract both files into one folder before you run it.';
   host.append(btn,info);
   const refresh=()=>{const enabled=platform==='windows';btn.hidden=!enabled;info.hidden=!enabled;};
   document.querySelectorAll('.platform-btn').forEach(b=>b.addEventListener('click',()=>queueMicrotask(refresh)));

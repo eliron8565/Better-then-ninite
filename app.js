@@ -84,7 +84,9 @@ for (const app of apps) {
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const platformNames = {windows:'Windows', linux:'Linux', mac:'macOS'};
-let platform = localStorage.getItem('appforge-platform') || 'windows';
+// First visit: start on the visitor's own system. Phones default to Windows.
+const detectedPlatform = /Android|iPhone|iPad/i.test(navigator.userAgent) ? 'windows' : /Mac/i.test(navigator.userAgent) ? 'mac' : /Linux|X11/i.test(navigator.userAgent) ? 'linux' : 'windows';
+let platform = localStorage.getItem('appforge-platform') || detectedPlatform;
 if (!platformNames[platform]) platform = 'windows';
 let activeCategory = 'all';
 let selected;
@@ -163,8 +165,8 @@ function reviewBundle(){
 
 $$('.platform-btn').forEach(btn=>btn.addEventListener('click',()=>{platform=btn.dataset.platform;localStorage.setItem('appforge-platform',platform);updatePlatformUI();}));
 $$('.preset-btn[data-preset]').forEach(btn=>btn.addEventListener('click',()=>applyPreset(btn.dataset.preset)));
-$('#clearSelection')?.addEventListener('click',()=>{selected.clear();saveSelection();renderApps();updateSelectionBar();});
-$('#searchInput')?.addEventListener('input',renderApps); $('#sortSelect')?.addEventListener('change',renderApps); $('#installModeFilter')?.addEventListener('change',renderApps); $('#reviewButton')?.addEventListener('click',reviewBundle); $('#dialogClose')?.addEventListener('click',()=>$('#reviewDialog')?.close()); $('#downloadScript')?.addEventListener('click',downloadInstaller);
+// Later scripts replace renderApps and reviewBundle, so look them up when the event fires.
+$('#searchInput')?.addEventListener('input',()=>renderApps()); $('#sortSelect')?.addEventListener('change',()=>renderApps()); $('#installModeFilter')?.addEventListener('change',()=>renderApps()); $('#reviewButton')?.addEventListener('click',()=>reviewBundle()); $('#dialogClose')?.addEventListener('click',()=>$('#reviewDialog')?.close()); $('#downloadScript')?.addEventListener('click',downloadInstaller);
 $('#themeToggle')?.addEventListener('click',()=>{document.body.classList.toggle('light');localStorage.setItem('appforge-theme',document.body.classList.contains('light')?'light':'dark');});
 $$('[data-jump-category]').forEach(btn=>btn.addEventListener('click',()=>{ if(platform!=='windows'){platform='windows';localStorage.setItem('appforge-platform',platform);} activeCategory=btn.dataset.jumpCategory; setText('#catalogTitle',activeCategory); $$('.platform-btn').forEach(b=>b.classList.toggle('active',b.dataset.platform===platform)); setText('#platformBadge',platformNames[platform]); setText('#catalogEyebrow',`${platformNames[platform]} catalog`); setText('#appTotal',availableApps().length); setText('#allCount',availableApps().length); renderNav(); renderApps(); document.querySelector('#apps-section')?.scrollIntoView({behavior:'smooth'}); }));
 if(localStorage.getItem('appforge-theme')==='light') document.body.classList.add('light');

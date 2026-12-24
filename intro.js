@@ -1,4 +1,4 @@
-/* AppForge launch intro. Runs once per tab; no dependencies or user data collection. */
+/* AppForge launch intro. Runs once per browser; no dependencies or user data collection. */
 (() => {
   'use strict';
 
@@ -7,7 +7,7 @@
 
   const storageKey = 'appforge-intro-seen-v1';
   let alreadySeen = false;
-  try { alreadySeen = sessionStorage.getItem(storageKey) === '1'; } catch {}
+  try { alreadySeen = localStorage.getItem(storageKey) === '1'; } catch {}
 
   const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (alreadySeen || reduceMotion) {
@@ -127,7 +127,7 @@
     window.removeEventListener('resize', resize);
     window.removeEventListener('keydown', onKeyDown);
     document.removeEventListener('visibilitychange', onVisibilityChange);
-    try { sessionStorage.setItem(storageKey, '1'); } catch {}
+    try { localStorage.setItem(storageKey, '1'); } catch {}
 
     intro.classList.add('af-intro--exit');
     // Release scroll immediately, and remove the overlay after its fade out.
