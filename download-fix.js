@@ -6,27 +6,13 @@
   async function fetchFile(path){const r=await fetch(`${path}${path.includes('?')?'&':'?'}v=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw new Error(`${path.split('/').pop()} is unavailable (${r.status}).`);return r}
 
   function windowsIndexes(chosen){return [...new Set(chosen.map(a=>Number(a.winIndex)).filter(i=>Number.isInteger(i)&&i>=0&&i<=167))].sort((a,b)=>a-b)}
-  function windowsSelectionToken(chosen){
-    const ids=windowsIndexes(chosen);if(!ids.length)throw new Error('Could not prepare the Windows app selection.');
-    // 21 bytes = indexes 0..167. No random bytes: every bit is selection data.
-    // Variable-length Base64URL bitsets are supported by the installer.
-    const bytes=new Uint8Array(21);for(const i of ids)bytes[Math.floor(i/8)]|=1<<(i%8);
-    let s='';for(const b of bytes)s+=String.fromCharCode(b);
-    return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  }
-  function windowsName(chosen){return `AppForge-${windowsSelectionToken(chosen)}.exe`}
-
+  // The selection goes after the end of the program, so the file has a normal name and can be renamed.
   async function downloadWindows(chosen){
-    // Verify the actual site asset before starting a personalized same-origin download.
-    const url=`downloads/AppForge-Windows.exe?v=${Date.now()}`;
-    const check=await fetch(url,{method:'HEAD',cache:'no-store'});
-    if(!check.ok)throw new Error(`Windows EXE is unavailable (${check.status}). Try again after the GitHub Pages build finishes.`);
-    const bytes=Number(check.headers.get('content-length')||0);
-    if(bytes && bytes < 20*1024)throw new Error('Windows EXE is incomplete; please wait for the updated release.');
-    const a=document.createElement('a');
-    a.href=url;
-    a.download=windowsName(chosen);
-    document.body.appendChild(a);a.click();a.remove();
+    const ids=windowsIndexes(chosen);if(!ids.length)throw new Error('Could not prepare the Windows app selection.');
+    const exe=await (await fetchFile('downloads/AppForge-Windows.exe')).arrayBuffer();
+    const head=new Uint8Array(exe,0,Math.min(2,exe.byteLength));
+    if(exe.byteLength<20*1024||head[0]!==0x4D||head[1]!==0x5A)throw new Error('The installer did not download completely. Please try again.');
+    saveBlob(new Blob([exe,`\nAPPFORGE_SELECTION_V1:${ids.join('.')}:END\n`],{type:'application/octet-stream'}),'AppForge Setup.exe');
   }
 
   async function downloadLinux(chosen){const r=await fetchFile('downloads/AppForge-Linux.AppImage');const base=await r.arrayBuffer();if(base.byteLength<10000)throw new Error('Linux AppImage is not ready yet.');const data=new TextEncoder().encode(`${KEY_MARKER}${chosen.map(a=>a.key).join(',')}:END\n`);saveBlob(new Blob([base,data],{type:'application/octet-stream'}),'AppForge-Linux.AppImage')}

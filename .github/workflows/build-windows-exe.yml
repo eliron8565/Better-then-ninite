@@ -97,6 +97,13 @@ jobs:
             if($process.ExitCode -ne 0){throw "Selection round-trip failed: $caseCsv ($($process.ExitCode))"}
             Remove-Item $exe -Force
           }
+          $named = Join-Path $env:RUNNER_TEMP 'My apps (1).exe'
+          foreach($list in @('0','163','6.11.20.30.163',((0..162) -join '.'))){
+            Copy-Item 'publish/AppForge.exe' $named -Force
+            [IO.File]::AppendAllText($named, "`nAPPFORGE_SELECTION_V1:${list}:END`n")
+            $process = Start-Process -FilePath $named -ArgumentList "--verify-selection=$($list.Replace('.',','))" -Wait -PassThru
+            if($process.ExitCode -ne 0){throw "Embedded selection failed: $list ($($process.ExitCode))"}
+          }
           $plain = Join-Path $env:RUNNER_TEMP 'AppForge-Windows.exe'
           Copy-Item 'publish/AppForge.exe' $plain -Force
           $process = Start-Process -FilePath $plain -ArgumentList '--verify-selection=' -Wait -PassThru

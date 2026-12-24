@@ -18,8 +18,8 @@ Website: https://eliron8565.github.io/Better-then-ninite/
 
 The Windows selection dialog offers two ways to download your chosen applications:
 
-1. **Personalized EXE (the main button)** — the current app selection is encoded in the downloaded EXE filename. Do not rename the file. This is retained for compatibility.
-2. **ZIP + setup JSON** (under **Other ways to install**; safe to rename) — download `AppForge-Windows-Setup.zip`, extract `AppForge-Windows.exe` and `appforge-setup.json` to the **same folder**, then run the EXE. The binary is unchanged; the installer validates its SHA-256 against the manifest and rejects unknown or altered package IDs. If a manifest is present but invalid, installation does not start.
+1. **Personalized EXE (the main button)** — downloads `AppForge Setup.exe`. Your app list is stored at the end of the file, so you can rename it or copy it to a USB drive.
+2. **ZIP + setup JSON** (under **Other ways to install**) — download `AppForge-Windows-Setup.zip`, extract `AppForge-Windows.exe` and `appforge-setup.json` to the **same folder**, then run the EXE. The binary is unchanged; the installer validates its SHA-256 against the manifest and rejects unknown or altered package IDs. If a manifest is present but invalid, installation does not start.
 
 Both options download selected Winget / Microsoft Store packages only **after execution on Windows**, and may open vendor download pages for manual installations. Neither is offline.
 

@@ -57,7 +57,7 @@ for (const [id, item] of web) {
 for (const [id, item] of exe) {
   if (!web.has(id)) errors.push('EXE has unexpected index ' + id + ' (' + item.name + ')');
 }
-if (!downloader.includes('new Uint8Array(21)')) errors.push('Unexpected Windows bitset layout');
+if (!downloader.includes('APPFORGE_SELECTION_V1:')) errors.push('Unexpected Windows selection format');
 for (const id of web.keys()) if (id < 0 || id > 167) errors.push('Windows index outside bitset: ' + id);
 if (entries.length < 163) errors.push('Web catalog unexpectedly small: ' + entries.length);
 

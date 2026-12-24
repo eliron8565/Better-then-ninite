@@ -39,7 +39,7 @@ function install(){
   btn.title='Preserves the EXE and stores your app choices in a verified manifest; requires internet after formatting.';
   const info=document.createElement('small');info.id='bundleStatus';info.setAttribute('role','status');info.setAttribute('aria-live','polite');
   info.style.cssText='display:block;width:100%;padding:5px 2px;color:var(--muted,#94adbf);';
-  info.textContent='Your app list is kept in a separate file, so renaming the installer is safe. Extract both files into one folder before you run it.';
+  info.textContent='The original installer, with your app list in a separate file. Extract both files into one folder before you run it.';
   host.append(btn,info);
   const refresh=()=>{const enabled=platform==='windows';btn.hidden=!enabled;info.hidden=!enabled;};
   document.querySelectorAll('.platform-btn').forEach(b=>b.addEventListener('click',()=>queueMicrotask(refresh)));

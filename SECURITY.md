@@ -2,8 +2,8 @@
 
 ## Installation paths
 
-- **Personalized EXE (legacy):** the selected app indices are encoded in the EXE **filename**. Renaming this file loses the selection. The binary is not modified.
-- **Windows ZIP + JSON (recommended):** the ZIP contains an unchanged `AppForge-Windows.exe`, an adjacent `appforge-setup.json`, and instructions. **Extract both files to the same folder** before running. The installer checks the executable SHA-256 from the manifest, validates known app indices, names and catalog-defined package IDs, then uses only those known entries. An invalid manifest stops automatic installation. No arbitrary commands in JSON are executed.
+- **Personalized EXE:** the website adds the selected catalog numbers after the end of the program. Only known catalog numbers are accepted. Because your list is inside the file, its SHA-256 differs from the published checksum; use the ZIP when you want to compare checksums.
+- **Windows ZIP + JSON (unmodified EXE):** the ZIP contains an unchanged `AppForge-Windows.exe`, an adjacent `appforge-setup.json`, and instructions. **Extract both files to the same folder** before running. The installer checks the executable SHA-256 from the manifest, validates known app indices, names and catalog-defined package IDs, then uses only those known entries. An invalid manifest stops automatic installation. No arbitrary commands in JSON are executed.
 - Do **not** edit the manifest to install arbitrary packages. Select them through the website and regenerate the ZIP.
 - The **ZIP is not an offline bundle**: package downloads require internet, Winget and/or Microsoft Store; vendor download pages still require manual installation.
 - **Never assume all installations succeed.** Package availability, licensing, system requirements, internet connectivity, administrators' permissions and sources change.
