@@ -5,7 +5,7 @@
  const config={
  default:['APPFORGE / COMMAND CENTER','Build your perfect setup','Curated tools. One smooth install.'],
  cyberpunk:['NIGHT CITY // SYSTEM ONLINE','Upgrade your cyberdeck','Neon software drops. Zero corpo bloat.'],
- gta:['LOS SANTOS // TECH GARAGE','Build your next big setup','Your city. Your apps. Your rules.'],
+ gta:['VICE CITY // TECH GARAGE','Build your next big setup','Your city. Your apps. Your rules.'],
  minecraft:['CRAFTING TABLE // READY','Craft your software loadout','Collect the tools. Build your world.'],
  league:['RUNETERRA // THE ARMORY','Choose your legendary loadout','Equip the tools for your next adventure.'],
  apex:['OUTLANDS // DROP ZONE','Your next loadout awaits','Choose your gear. Ready up. Drop in.'],
@@ -14,7 +14,7 @@
  };
  const themeExtras={
  cyberpunk:{tag:'NEON GRID',action:'JACK IN',icon:'◈',meter:'CYBERDECK STATUS'},
- gta:{tag:'LOS SANTOS',action:'START YOUR EMPIRE',icon:'✦',meter:'GARAGE STATUS'},
+ gta:{tag:'VICE CITY',action:'START YOUR EMPIRE',icon:'✦',meter:'GARAGE STATUS'},
  minecraft:{tag:'OVERWORLD',action:'START CRAFTING',icon:'▣',meter:'CRAFTING PROGRESS'},
  league:{tag:'THE SUMMONER',action:'ENTER THE RIFT',icon:'✧',meter:'CHAMPION SELECT'},
  apex:{tag:'THE OUTLANDS',action:'READY UP',icon:'▲',meter:'SQUAD STATUS'},

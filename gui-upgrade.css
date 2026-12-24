@@ -123,9 +123,9 @@ body.gta .workspace-top{border-bottom:3px solid rgba(255,255,255,.65)}
 body.gta .app-group{transform:rotate(0);transition:.2s}
 body.gta .app-group:hover{transform:translateY(-4px) rotate(-.15deg)}
 body.gta .app-group:nth-child(even):hover{transform:translateY(-4px) rotate(.15deg)}
-body.gta .app-group:after{content:"LOS SANTOS";position:absolute;right:10px;top:8px;font:900 7px Inter,sans-serif;letter-spacing:.16em;color:rgba(255,255,255,.42)}
+body.gta .app-group:after{content:"VICE CITY";position:absolute;right:10px;top:8px;font:900 7px Inter,sans-serif;letter-spacing:.16em;color:rgba(255,255,255,.42)}
 body.gta .app-row{border-bottom:1px solid rgba(255,255,255,.035)}
-body.gta .selection-bar:before{content:"APPFORGE • LOS SANTOS SETUP";position:absolute;top:-18px;left:14px;font:900 8px Inter,sans-serif;letter-spacing:.1em;color:#fff}
+body.gta .selection-bar:before{content:"APPFORGE • VICE CITY SETUP";position:absolute;top:-18px;left:14px;font:900 8px Inter,sans-serif;letter-spacing:.1em;color:#fff}
 
 body.minecraft{font-smooth:never}
 body.minecraft .workspace-top,body.minecraft .app-group,body.minecraft .how-card{box-shadow:inset 3px 3px rgba(255,255,255,.08),inset -4px -4px rgba(0,0,0,.26),5px 5px 0 rgba(0,0,0,.18)}
@@ -169,7 +169,7 @@ body.cyberpunk .app-row:hover .app-info strong{text-shadow:2px 0 #ff2a9d,-2px 0 
 
 /* GTA V ultra loading-screen atmosphere */
 body.gta .theme-fx i{filter:blur(90px);opacity:.16}body.gta .theme-fx i:nth-child(1){background:#f1b0c8}body.gta .theme-fx i:nth-child(2){background:#738bb7}
-body.gta .hero-copy:after{content:"LOS SANTOS • SAN ANDREAS";display:inline-block;margin-top:18px;padding:6px 9px;background:#fff;color:#243653;font:900 8px Inter;letter-spacing:.13em;box-shadow:3px 3px 0 #263957}
+body.gta .hero-copy:after{content:"VICE CITY • SAN ANDREAS";display:inline-block;margin-top:18px;padding:6px 9px;background:#fff;color:#243653;font:900 8px Inter;letter-spacing:.13em;box-shadow:3px 3px 0 #263957}
 body.gta .app-group:hover{box-shadow:7px 8px 0 rgba(31,48,75,.30),0 24px 55px rgba(27,40,64,.22)}
 body.gta .app-row:hover .app-icon{transform:scale(1.15) rotate(-4deg)}
 
