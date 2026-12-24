@@ -27,10 +27,9 @@
  const label=document.createElement('div');label.className='theme-scene-label';
  const sub=document.createElement('div');sub.className='theme-scene-sub';
  const hero=document.querySelector('.hero-copy');
- if(hero){hero.prepend(eyebrow);const badges=hero.querySelector('.hero-badges');if(badges){badges.before(label,sub);}}
+ if(hero){hero.prepend(eyebrow);const title=hero.querySelector('h1');if(title)title.after(label,sub);}
  const dashboard=document.createElement('div');dashboard.className='theme-dashboard';dashboard.setAttribute('aria-live','polite');
  dashboard.innerHTML='<div class="theme-dashboard-head"><span class="theme-dashboard-icon"></span><div><strong class="theme-dashboard-title"></strong><small class="theme-dashboard-meter-label"></small></div></div><div class="theme-dashboard-progress"><span></span></div><div class="theme-dashboard-stats"><span class="theme-dashboard-count">0 APPS SELECTED</span><span class="theme-dashboard-platform">WINDOWS</span></div><button class="theme-dashboard-action" type="button"></button>';
- if(hero){hero.append(dashboard);}
  dashboard.querySelector('.theme-dashboard-action').addEventListener('click',()=>document.querySelector('#apps-section')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
  const refreshDashboard=()=>{
  const count=document.querySelectorAll('.app-row.selected').length;
@@ -48,6 +47,7 @@
   document.body.classList.remove(...themes);
   if(theme!=='default')document.body.classList.add(theme);
   picker.value=theme;localStorage.setItem(key,theme);
+  document.querySelectorAll('.style-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
   const [e,l,subline]=config[theme];eyebrow.textContent=e;label.textContent=l;sub.textContent=subline;
   status.textContent=theme==='default'?'APPFORGE // READY':e;
   const extras=themeExtras[theme];dashboard.querySelector('.theme-dashboard-icon').textContent=extras.icon;
@@ -57,6 +57,7 @@
   refreshDashboard();
   document.documentElement.style.setProperty('--theme-progress','0%');
  };
+ document.querySelectorAll('.style-btn').forEach(b=>b.addEventListener('click',()=>{picker.value=b.dataset.theme;picker.dispatchEvent(new Event('change'));}));
  apply(localStorage.getItem(key)||'default');
  picker.addEventListener('change',()=>{apply(picker.value);document.body.classList.remove('theme-switching');void document.body.offsetWidth;document.body.classList.add('theme-switching');setTimeout(()=>document.body.classList.remove('theme-switching'),550);});
  let ticking=false;addEventListener('pointermove',e=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--mx',(e.clientX/innerWidth*100).toFixed(1)+'%');document.documentElement.style.setProperty('--my',(e.clientY/innerHeight*100).toFixed(1)+'%');ticking=false;});},{passive:true});

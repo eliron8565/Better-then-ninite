@@ -3,7 +3,6 @@
 .easy .workspace{max-width:1480px;padding:0 24px 130px}
 .easy button,.easy select,.easy input{font-family:inherit}
 .easy :is(button,a,select,input,summary):focus-visible{outline:3px solid var(--forge-cyan);outline-offset:2px}
-.easy .theme-status,.easy .theme-fx{display:none}
 
 /* top bar */
 .easy .workspace-top{position:sticky;top:0;z-index:25;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin:0 -24px;padding:12px 24px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:none;clip-path:none;backdrop-filter:none}
@@ -14,10 +13,33 @@
 .easy .search-wrap input{font-size:16px;height:100%;outline:0}
 .easy .platform-btn{height:40px;padding:0 16px;font-size:14px}
 
-/* start */
-.easy .start{padding:34px 0 26px}
-.easy .start h1{margin:0;font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.025em;color:var(--text);text-wrap:balance}
-.easy .start p{margin:10px 0 20px;max-width:65ch;font-size:16px;line-height:1.55;color:var(--text);opacity:.86}
+/* start: each theme brings its own panel, lettering and pattern; only the size is set here */
+.easy .workspace{overflow-x:clip}
+.easy .start.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center;min-height:0;margin:20px 0 26px;padding:28px 32px;overflow:hidden;isolation:isolate}
+.easy .hero .hero-copy{max-width:none;min-width:0;padding:0;margin:0}
+.easy .hero .hero-copy:before,.easy .hero .hero-copy:after{content:none}
+.easy .hero .theme-scene-eyebrow{margin:0 0 14px;padding:6px 11px;font-size:11px}
+.easy .hero .hero-copy h1{margin:0;max-width:none;font-size:clamp(28px,3.5vw,46px);line-height:1.1}
+.easy .hero .hero-copy h1 em{display:inline-block;padding-right:.08em;text-shadow:none!important}
+.easy.gta .catalog-head :is(h2,.sort-label),.easy.gta .tools>h2,.easy.gta .tool>summary span,.easy.gta .trust-section p{color:#fff;text-shadow:0 1px 3px rgba(14,22,42,.85)}
+.easy .hero .theme-scene-label{margin:12px 0 2px;font-size:19px;line-height:1.25}
+.easy .hero .theme-scene-sub{margin:0;font-size:14px}
+.easy:not(.cyberpunk,.gta,.minecraft,.league,.apex,.siege,.cod) :is(.theme-scene-label,.theme-scene-sub){display:none}
+.easy .hero .hero-copy p{margin:12px 0 18px;max-width:62ch;font-size:16px;line-height:1.55;color:var(--text);opacity:.9}
+.easy .styles h2{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.easy .style-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.easy .style-btn{display:flex;align-items:center;gap:9px;min-height:42px;padding:5px 9px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(6,12,22,.72);color:#f3f6fa;font-size:13px;line-height:1.2;text-align:left}
+.easy .style-btn:hover{border-color:rgba(255,255,255,.55)}
+.easy .style-btn[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 1px #fff;font-weight:700}
+.easy .style-btn i{flex:none;width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.easy .style-btn[data-theme=default]{--a:#69e2ff;--b:#8b6fff}
+.easy .style-btn[data-theme=cyberpunk]{--a:#f8f33c;--b:#ff32ae}
+.easy .style-btn[data-theme=gta]{--a:#ff7ca6;--b:#ffcb65}
+.easy .style-btn[data-theme=minecraft]{--a:#7fdc62;--b:#8d6b45}
+.easy .style-btn[data-theme=league]{--a:#d9b25a;--b:#0ac8b9}
+.easy .style-btn[data-theme=apex]{--a:#f0443a;--b:#efe9df}
+.easy .style-btn[data-theme=siege]{--a:#ffc845;--b:#24445a}
+.easy .style-btn[data-theme=cod]{--a:#a5d96a;--b:#3a4a30}
 .easy .quick-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .easy .quick-presets>span{font-size:14px;color:var(--text);margin-right:4px}
 .easy .preset-btn{height:40px;padding:0 16px;font-size:14px;font-weight:600;color:var(--text);border-radius:20px}
@@ -70,12 +92,10 @@
 .easy .trust-section:before,.easy .trust-section:after{content:none}
 .easy .trust-section p{font-size:14px;margin:0}
 .easy #communityTools{grid-column:auto;padding:0!important}
-.easy .theme-picker-wrap{width:auto;box-shadow:none}
-.easy .theme-picker-wrap>span{font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted)}
-.easy .theme-picker{font-size:14px}
 .easy .command-copy{min-height:42px;padding:0 16px;font-size:14px;display:inline-flex;align-items:center}
 
 /* selection bar and toast */
+.easy .selection-bar.selection-bar:before{content:none!important}
 .easy .selection-bar{left:50%;right:auto;bottom:16px;width:min(760px,calc(100vw - 32px));transform:translateX(-50%);animation:none;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:12px 12px 12px 18px;border-radius:14px;clip-path:none;background:var(--panel2);border:1px solid var(--forge-cyan)}
 .easy .selection-copy{display:block;min-width:0}
 .easy .selection-copy strong{font-size:16px;color:var(--text)}
@@ -114,6 +134,13 @@
 .easy .command-option pre{font-size:12px;max-height:150px;overflow:auto}
 .easy .privacy-note:empty{display:none}
 
+@media(max-width:1250px){.easy .theme-status{display:none}}
+.easy:has(.selection-bar:not(.hidden)) .theme-status{display:none}
+@media(max-width:1000px){
+  .easy .start.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 20px;margin:16px 0 22px}
+  .easy .style-list{display:flex;overflow-x:auto;padding:2px 2px 8px;margin:-2px}
+  .easy .style-btn{flex:none}
+}
 @media(max-width:900px){
   .easy .browse{display:block}
   .easy .category-strip{position:static;display:flex;gap:8px;max-height:none;overflow-x:auto;margin:0 -16px 18px;padding:2px 16px 8px}
@@ -125,8 +152,14 @@
   .easy .search-wrap{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:560px){
-  .easy .start{padding:22px 0 20px}
-  .easy .quick-presets>span{width:100%}
+  .easy .start.hero{padding:18px 16px}
+  .easy .hero :is(.theme-scene-label,.theme-scene-sub){display:none}
+  .easy .brandline strong{font-size:16px!important;letter-spacing:-.02em}
+  .easy .quick-presets{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 6px}
+  .easy .quick-presets>span{display:none}
+  .easy .preset-btn{flex:none}
+  .easy .hero .hero-copy p{margin:10px 0 14px}
+  
   .easy .platform-btn{padding:0 10px;font-size:13px}
   .easy .platform-btn span{display:none}
   .easy .catalog{columns:1}
