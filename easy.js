@@ -44,7 +44,7 @@
   const STEPS={
     windows:['Open the file you downloaded. Do not rename it, because its name holds your app list.',
       'Windows may say the publisher is unknown, because the installer is not signed yet. <a href="https://github.com/eliron8565/Better-then-ninite/blob/main/SECURITY.md" target="_blank" rel="noopener">How to check the file</a>',
-      'Stay online while your apps install, one after another.'],
+      'Stay online while your apps install. You can keep using your PC.'],
     linux:['Allow the downloaded AppImage to run: open its Properties and turn on “Executable”.','Open it and choose “Install selected apps”.','Stay online until it finishes.'],
     mac:['Open the ZIP, then open AppForge. macOS may ask you to confirm, because the app comes from the internet.','Choose “Install selected apps”. Homebrew must already be installed.','Stay online until it finishes.']
   };

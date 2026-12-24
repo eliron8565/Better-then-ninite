@@ -55,11 +55,11 @@ function install(){
     btn.disabled=true;const previous=btn.textContent;
     try{
       btn.textContent='Preparing setup ZIP…';
-      info.textContent='Downloading the Windows EXE. This may require more than 150 MB of free browser memory.';
+      info.textContent='Downloading the Windows EXE…';
       const response=await fetch('downloads/AppForge-Windows.exe?v='+Date.now(),{cache:'no-store'});
       if(!response.ok)throw new Error('EXE could not be downloaded (HTTP '+response.status+').');
       const bytes=await response.arrayBuffer();
-      if(bytes.byteLength<10*1024*1024||bytes.byteLength>150*1024*1024)throw new Error('Unexpected EXE size. Refresh and try again.');
+      if(bytes.byteLength<20*1024||bytes.byteLength>150*1024*1024)throw new Error('Unexpected EXE size. Refresh and try again.');
       info.textContent='Computing SHA-256 and packaging your selection…';
       const digest=await root.crypto.subtle.digest('SHA-256',bytes);
       const sha=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');

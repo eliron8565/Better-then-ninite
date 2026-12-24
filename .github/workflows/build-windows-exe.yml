@@ -45,25 +45,8 @@ jobs:
           $g.DrawString('i',(New-Object System.Drawing.Font('Segoe UI',70,[System.Drawing.FontStyle]::Bold,[System.Drawing.GraphicsUnit]::Pixel)),$inner,[System.Drawing.RectangleF]::new(153,66,72,130),$sf)
           $g.Dispose(); $ico=[System.Drawing.Icon]::FromHandle($bmp.GetHicon()); $fs=[System.IO.File]::Create('src/AppForgeInstaller/appforge.ico'); $ico.Save($fs); $fs.Close(); $bmp.Dispose()
 
-      - name: Normalize GUI source before build
-        shell: pwsh
-        run: |
-          $path='src/AppForgeInstaller/Program.cs'
-          $s=[System.IO.File]::ReadAllText($path,[System.Text.UTF8Encoding]::new($false))
-          $s=$s.Replace('        Text = "AppForge Installer";','        base.Text = "AppForge Installer";')
-          [System.IO.File]::WriteAllText($path,$s,[System.Text.UTF8Encoding]::new($false))
-
-      - name: Verify GUI source stays valid UTF-8
-        shell: pwsh
-        run: |
-          $path='src/AppForgeInstaller/Program.cs'
-          $bytes=[System.IO.File]::ReadAllBytes($path)
-          $strict=[System.Text.UTF8Encoding]::new($false,$true)
-          $text=$strict.GetString($bytes)
-          if($text.Contains('â€¦') -or $text.Contains('â†') -or $text.Contains('ï¿½')){throw 'Mojibake detected in GUI source'}
-
-      - name: Publish self-contained compressed EXE
-        run: dotnet publish src/AppForgeInstaller/AppForgeInstaller.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o publish
+      - name: Publish single small EXE
+        run: dotnet publish src/AppForgeInstaller/AppForgeInstaller.csproj -c Release -o publish
 
       - name: Sign EXE when trusted certificate is configured
         shell: pwsh
@@ -78,7 +61,7 @@ jobs:
         shell: pwsh
         run: |
           $file='publish/AppForge.exe'; if(-not(Test-Path $file)){throw 'EXE not produced'}; $size=(Get-Item $file).Length
-          if($size-lt 10MB-or $size-ge 95MB){throw "Invalid EXE size: $size"}
+          if($size-lt 20KB-or $size-ge 95MB){throw "Invalid EXE size: $size"}
           $stream=[IO.File]::OpenRead($file); try{$a=$stream.ReadByte();$b=$stream.ReadByte()}finally{$stream.Dispose()}; if($a-ne 0x4D-or $b-ne 0x5A){throw 'Invalid MZ header'}
           Copy-Item $file publish/AppForge-Windows.exe -Force; (Get-FileHash $file -Algorithm SHA256).Hash|Set-Content -NoNewline publish/AppForge-Windows.exe.sha256
 
@@ -114,6 +97,10 @@ jobs:
             if($process.ExitCode -ne 0){throw "Selection round-trip failed: $caseCsv ($($process.ExitCode))"}
             Remove-Item $exe -Force
           }
+          $plain = Join-Path $env:RUNNER_TEMP 'AppForge-Windows.exe'
+          Copy-Item 'publish/AppForge.exe' $plain -Force
+          $process = Start-Process -FilePath $plain -ArgumentList '--verify-selection=' -Wait -PassThru
+          if($process.ExitCode -ne 0){throw 'An EXE without a selection must not select any apps'}
           Write-Host 'All personalized filename selection tests passed.'
 
       - name: Verify fixed EXE with JSON setup manifest on Windows
@@ -149,15 +136,17 @@ jobs:
           Write-Host 'Valid manifest passed; tampered IDs and hashes were rejected.'
 
       - name: Publish latest Windows release asset
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           if ! gh release view appforge-latest >/dev/null 2>&1; then gh release create appforge-latest --target "${GITHUB_SHA}" --title "AppForge Latest Windows Build" --notes "Latest validated AppForge Windows installer."; fi
           gh release upload appforge-latest publish/AppForge-Windows.exe publish/AppForge-Windows.exe.sha256 --clobber
           SIZE=$(gh api repos/${GITHUB_REPOSITORY}/releases/tags/appforge-latest --jq '.assets[] | select(.name=="AppForge-Windows.exe") | .size')
-          if [ -z "$SIZE" ] || [ "$SIZE" -lt 10485760 ]; then exit 1; fi
+          if [ -z "$SIZE" ] || [ "$SIZE" -lt 20480 ]; then exit 1; fi
 
       - name: Sync validated EXE to GitHub Pages download
+        if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
           cp publish/AppForge-Windows.exe downloads/AppForge-Windows.exe

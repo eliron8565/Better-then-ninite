@@ -35,7 +35,7 @@ jobs:
       - name: Build the AppForge EXE from the same source as the release
         shell: pwsh
         run: |
-          dotnet publish src/AppForgeInstaller/AppForgeInstaller.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o smoke-publish
+          dotnet publish src/AppForgeInstaller/AppForgeInstaller.csproj -c Release -o smoke-publish
           if($LASTEXITCODE -ne 0){throw 'AppForge build failed'}
       - name: Confirm Winget is ready
         shell: pwsh
@@ -51,13 +51,14 @@ jobs:
           if($LASTEXITCODE -ne 0){throw 'Winget is unavailable; no real installation verified.'}
           winget source update --name winget --disable-interactivity
           if($LASTEXITCODE -ne 0){throw 'Winget source update failed.'}
-      - name: Actually install Helix with AppForge and verify the installed package
+      - name: Actually install four apps with AppForge and verify them
         shell: pwsh
         env:
           APPFORGE_CI_REAL_INSTALL: YES
         run: |
           $exe=(Resolve-Path 'smoke-publish/AppForge.exe').Path
           $proc=Start-Process -FilePath $exe -ArgumentList '--real-install-smoke' -Wait -PassThru
+          Get-Content (Join-Path $env:TEMP 'appforge-smoke.txt') -Encoding utf8 -ErrorAction SilentlyContinue
           Write-Host "AppForge real-install test exit code: $($proc.ExitCode)"
           if($proc.ExitCode -ne 0){throw "Real software installation NOT verified (exit $($proc.ExitCode))."}
           Write-Host 'PASS: AppForge ran a real WinGet install and confirmed the selected app afterwards.'
@@ -65,5 +66,5 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          Write-Host 'SCOPE: Helix.Helix real online install on a GitHub-hosted Windows 2025 VM.'
+          Write-Host 'SCOPE: Helix, PeaZip, Everything and PuTTY real online installs, plus a second run with nothing to do, on a GitHub-hosted Windows 2025 VM.'
           Write-Host 'NOT COVERED: other software, manual vendor pages, user PC, or post-format migration.'

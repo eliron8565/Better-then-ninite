@@ -22,7 +22,7 @@
     const check=await fetch(url,{method:'HEAD',cache:'no-store'});
     if(!check.ok)throw new Error(`Windows EXE is unavailable (${check.status}). Try again after the GitHub Pages build finishes.`);
     const bytes=Number(check.headers.get('content-length')||0);
-    if(bytes && bytes < 10*1024*1024)throw new Error('Windows EXE is incomplete; please wait for the updated release.');
+    if(bytes && bytes < 20*1024)throw new Error('Windows EXE is incomplete; please wait for the updated release.');
     const a=document.createElement('a');
     a.href=url;
     a.download=windowsName(chosen);
