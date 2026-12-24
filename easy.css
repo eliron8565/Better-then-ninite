@@ -40,7 +40,7 @@
 .easy .style-btn[data-theme=apex]{--a:#f0443a;--b:#efe9df}
 .easy .style-btn[data-theme=siege]{--a:#ffc845;--b:#24445a}
 .easy .style-btn[data-theme=cod]{--a:#a5d96a;--b:#3a4a30}
-.easy .style-btn[data-theme=kfir]{--a:#f4b3c6;--b:#fde8ee;font-size:15px}
+.easy .style-btn[data-theme=kfir]{--a:#f2becd;--b:#fcebf0;font-size:15px}
 .easy .quick-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .easy .quick-presets>span{font-size:14px;color:var(--text);margin-right:4px}
 .easy .preset-btn{height:40px;padding:0 16px;font-size:14px;font-weight:600;color:var(--text);border-radius:20px}
@@ -177,52 +177,52 @@
 @media(prefers-reduced-motion:reduce){.easy .toast{transition:none}}
 
 /* Kfir: everything is pink. The only light style, so it also recolors controls that are dark elsewhere. */
-.easy.kfir{color-scheme:light;--bg:#fde8ee;--panel:#fff0f4;--panel2:#fbdbe4;--text:#54303d;--muted:#7d4d5e;--line:#f2c0cf;--blue:#f4b3c6;--good:#8a4159;
-  --forge-cyan:#8f435d;--forge-blue:#f4b3c6;--forge-violet:#f9cfdb;--forge-green:#8a4159;--forge-amber:#8a4159;--forge-line:#f2c0cf;--forge-glass:#fff0f4;--forge-glass-strong:#fde9ef;--scene-accent:#8f435d;
-  background:linear-gradient(180deg,#fbd9e3,#fde8ee 420px,#fde9ef);color:var(--text)}
+.easy.kfir{color-scheme:light;--bg:#fcebf0;--panel:#fef2f5;--panel2:#fae0e7;--text:#52323e;--muted:#7b4f5f;--line:#f1c9d5;--blue:#f2becd;--good:#86455a;
+  --forge-cyan:#8b475e;--forge-blue:#f2becd;--forge-violet:#f8d6df;--forge-green:#86455a;--forge-amber:#86455a;--forge-line:#f1c9d5;--forge-glass:#fef2f5;--forge-glass-strong:#fcecf1;--scene-accent:#8b475e;
+  background:linear-gradient(180deg,#fadee6,#fcebf0 420px,#fcecf1);color:var(--text)}
 .easy.kfir:before{opacity:1;background:radial-gradient(circle,rgba(255,255,255,.55) 0 5px,transparent 6px) 0 0/46px 46px}
 .easy.kfir:after{content:none}
-.easy.kfir .theme-fx i{background:#f9c9d7;opacity:.3}
-.easy.kfir .workspace-top{background:#fbdbe4;border-bottom:2px solid #efb0c3}
-.easy.kfir :is(.search-wrap,.platform-picker,.sort-label select,.preset-btn,.style-btn,.command-copy,.studio-card input,.studio-card select,.studio-card button,.command-option select){background:#fff0f4;color:#54303d;border-color:#f2c0cf}
-.easy.kfir .search-wrap input{color:#54303d}
-.easy.kfir .search-wrap input::placeholder{color:#7d4d5e;opacity:1}
-.easy.kfir .platform-btn{color:#54303d}
-.easy.kfir :is(.preset-btn,.style-btn,.command-copy,.studio-card button):hover{background:#fde8ee;border-color:#8f435d}
-.easy.kfir .style-btn[aria-pressed=true]{border-color:#8f435d;box-shadow:0 0 0 1px #8f435d}
-.easy.kfir .start.hero{border:2px solid #efb0c3;border-radius:28px;background:linear-gradient(120deg,#f8c8d6,#fbdde6 55%,#f9d0dc);box-shadow:0 14px 34px rgba(190,110,135,.18)}
+.easy.kfir .theme-fx i{background:#f7d1dc;opacity:.3}
+.easy.kfir .workspace-top{background:#fae0e7;border-bottom:2px solid #eebbca}
+.easy.kfir :is(.search-wrap,.platform-picker,.sort-label select,.preset-btn,.style-btn,.command-copy,.studio-card input,.studio-card select,.studio-card button,.command-option select){background:#fef2f5;color:#52323e;border-color:#f1c9d5}
+.easy.kfir .search-wrap input{color:#52323e}
+.easy.kfir .search-wrap input::placeholder{color:#7b4f5f;opacity:1}
+.easy.kfir .platform-btn{color:#52323e}
+.easy.kfir :is(.preset-btn,.style-btn,.command-copy,.studio-card button):hover{background:#fcebf0;border-color:#8b475e}
+.easy.kfir .style-btn[aria-pressed=true]{border-color:#8b475e;box-shadow:0 0 0 1px #8b475e}
+.easy.kfir .start.hero{border:2px solid #eebbca;border-radius:28px;background:linear-gradient(120deg,#f7d0db,#fae2e9 55%,#f8d7e0);box-shadow:0 14px 34px rgba(186,114,137,.18)}
 .easy.kfir .hero:before,.easy.kfir .hero:after{content:none}
-.easy.kfir .theme-scene-eyebrow{background:#fff0f4;color:#8a4159;border-color:#efb0c3;border-radius:20px;box-shadow:none}
-.easy.kfir .theme-status{background:#fff0f4;color:#8a4159;border-color:#efb0c3;box-shadow:none}
-.easy.kfir .hero .hero-copy h1{color:#54303d;font-weight:900}
-.easy.kfir .hero .hero-copy h1 em{background:none;-webkit-text-fill-color:#8f435d;color:#8f435d}
-.easy.kfir .theme-scene-label{color:#8a4159}
-.easy.kfir .theme-scene-sub{color:#54303d;opacity:1}
-.easy.kfir :is(.platform-btn.active,.primary-btn){background:#f4b3c6;color:#4a2432;box-shadow:0 6px 16px rgba(190,110,135,.28)}
-.easy.kfir .primary-btn:hover{background:#efa3b9;filter:none}
-.easy.kfir .category-link{color:#54303d}
-.easy.kfir .category-link:hover{background:#fbdbe4}
-.easy.kfir .category-link.active{background:#f4b3c6;color:#4a2432!important;box-shadow:none}
+.easy.kfir .theme-scene-eyebrow{background:#fef2f5;color:#86455a;border-color:#eebbca;border-radius:20px;box-shadow:none}
+.easy.kfir .theme-status{background:#fef2f5;color:#86455a;border-color:#eebbca;box-shadow:none}
+.easy.kfir .hero .hero-copy h1{color:#52323e;font-weight:900}
+.easy.kfir .hero .hero-copy h1 em{background:none;-webkit-text-fill-color:#8b475e;color:#8b475e}
+.easy.kfir .theme-scene-label{color:#86455a}
+.easy.kfir .theme-scene-sub{color:#52323e;opacity:1}
+.easy.kfir :is(.platform-btn.active,.primary-btn){background:#f2becd;color:#482632;box-shadow:0 6px 16px rgba(186,114,137,.28)}
+.easy.kfir .primary-btn:hover{background:#edb0c1;filter:none}
+.easy.kfir .category-link{color:#52323e}
+.easy.kfir .category-link:hover{background:#fae0e7}
+.easy.kfir .category-link.active{background:#f2becd;color:#482632!important;box-shadow:none}
 .easy.kfir .category-count{opacity:.9;color:inherit}
-.easy.kfir .app-group{background:#fff0f4;border:1px solid #f2c0cf;border-radius:20px}
-.easy.kfir .app-group h2{color:#8a4159}
-.easy.kfir .app-row:hover,.easy.kfir .group-toggle:hover{background:#fdecf1}
-.easy.kfir .app-row.selected{background:#fbdbe4;box-shadow:inset 4px 0 #eb9db4}
-.easy.kfir input[type=checkbox]{accent-color:#e58fa8}
-.easy.kfir .logo-fallback{background:#fbdbe4;color:#54303d}
-.easy.kfir .selection-bar{background:#fbdde6;border:2px solid #eb9db4;box-shadow:0 14px 34px rgba(190,110,135,.3)}
-.easy.kfir .toast{background:#fff0f4;color:#54303d;border:2px solid #eb9db4}
-.easy.kfir .toast button{color:#8f435d}
-.easy.kfir dialog::backdrop{background:rgba(150,95,112,.45)}
-.easy.kfir .dialog-card{background:#fff0f4;border:2px solid #efb0c3;border-radius:24px;box-shadow:0 30px 80px rgba(120,70,88,.35)}
-.easy.kfir .dialog-close{color:#7d4d5e}
-.easy.kfir .selected-pill{background:#fde8ee;border-color:#f2c0cf}
-.easy.kfir :is(.command-option,.phone-note){background:#fde9ef;border-color:#f2c0cf}
-.easy.kfir :is(.command-option pre,.studio-card pre,.studio-hint code){background:#fce3ea;color:#54303d;border-color:#f2c0cf}
-.easy.kfir :is(.studio-wrap,.linux-gaming-info){background:#fde9ef;border-color:#f2c0cf;color:#54303d;box-shadow:none}
-.easy.kfir :is(.studio-card,.studio-stats>div,.studio-check,.linux-gaming-info article){background:#fff0f4;border-color:#f2c0cf}
-.easy.kfir .linux-gaming-info :is(h2,strong,p,span,.linux-gaming-disclaimer){color:#54303d}
-.easy.kfir .linux-gaming-info :is(a,.eyebrow){color:#8a4159}
-.easy.kfir .linux-status-pill{background:#fbdbe4;border-color:#efb0c3}
+.easy.kfir .app-group{background:#fef2f5;border:1px solid #f1c9d5;border-radius:20px}
+.easy.kfir .app-group h2{color:#86455a}
+.easy.kfir .app-row:hover,.easy.kfir .group-toggle:hover{background:#fceff3}
+.easy.kfir .app-row.selected{background:#fae0e7;box-shadow:inset 4px 0 #e9aabd}
+.easy.kfir input[type=checkbox]{accent-color:#e49eb2}
+.easy.kfir .logo-fallback{background:#fae0e7;color:#52323e}
+.easy.kfir .selection-bar{background:#fae2e9;border:2px solid #e9aabd;box-shadow:0 14px 34px rgba(186,114,137,.3)}
+.easy.kfir .toast{background:#fef2f5;color:#52323e;border:2px solid #e9aabd}
+.easy.kfir .toast button{color:#8b475e}
+.easy.kfir dialog::backdrop{background:rgba(147,98,113,.45)}
+.easy.kfir .dialog-card{background:#fef2f5;border:2px solid #eebbca;border-radius:24px;box-shadow:0 30px 80px rgba(118,73,89,.35)}
+.easy.kfir .dialog-close{color:#7b4f5f}
+.easy.kfir .selected-pill{background:#fcebf0;border-color:#f1c9d5}
+.easy.kfir :is(.command-option,.phone-note){background:#fcecf1;border-color:#f1c9d5}
+.easy.kfir :is(.command-option pre,.studio-card pre,.studio-hint code){background:#fbe7ed;color:#52323e;border-color:#f1c9d5}
+.easy.kfir :is(.studio-wrap,.linux-gaming-info){background:#fcecf1;border-color:#f1c9d5;color:#52323e;box-shadow:none}
+.easy.kfir :is(.studio-card,.studio-stats>div,.studio-check,.linux-gaming-info article){background:#fef2f5;border-color:#f1c9d5}
+.easy.kfir .linux-gaming-info :is(h2,strong,p,span,.linux-gaming-disclaimer){color:#52323e}
+.easy.kfir .linux-gaming-info :is(a,.eyebrow){color:#86455a}
+.easy.kfir .linux-status-pill{background:#fae0e7;border-color:#eebbca}
 .easy.kfir .hero .hero-copy h1{text-shadow:none;filter:none}
-.easy.kfir .studio-platform{background:#fbdbe4;border-color:#efb0c3}
+.easy.kfir .studio-platform{background:#fae0e7;border-color:#eebbca}
