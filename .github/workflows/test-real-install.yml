@@ -68,3 +68,20 @@ jobs:
         run: |
           Write-Host 'SCOPE: Helix, PeaZip, Everything and PuTTY real online installs, plus a second run with nothing to do, on a GitHub-hosted Windows 2025 VM.'
           Write-Host 'NOT COVERED: other software, manual vendor pages, user PC, or post-format migration.'
+      - name: Benchmark old and new through the real window
+        if: always()
+        shell: pwsh
+        run: |
+          $ids='Helix.Helix,Giorgiotani.Peazip,voidtools.Everything,PuTTY.PuTTY,VideoLAN.VLC,Notepad++.Notepad++'.Split(',')
+          $log=Join-Path $env:LOCALAPPDATA 'AppForge/history.log'
+          function Clean { foreach($i in $ids){ winget uninstall --id $i -e --silent --disable-interactivity --accept-source-agreements 2>&1 | Out-Null } }
+          function Bench($name,$src) {
+            Clean; Remove-Item $log -ErrorAction SilentlyContinue
+            $d=Join-Path $env:RUNNER_TEMP ([guid]::NewGuid()); New-Item -ItemType Directory $d | Out-Null
+            $exe=Join-Path $d 'AppForge-AIAAIAACBBAAAAAAAAAAAAAAAEAA.exe'; Copy-Item $src $exe
+            $t=[Diagnostics.Stopwatch]::StartNew(); $p=Start-Process $exe -PassThru
+            while($t.Elapsed.TotalSeconds -lt 400){ Start-Sleep -Milliseconds 300; if((Test-Path $log) -and (Select-String -Path $log -Pattern 'Finished:|installed/updated  ' -Quiet)){break} }
+            Write-Host ("BENCH {0}: {1:0.0}s" -f $name,$t.Elapsed.TotalSeconds); Get-Content $log -Encoding utf8 | ForEach-Object { Write-Host "BENCHLOG $name $_" }
+            taskkill /PID $p.Id /T /F | Out-Null
+          }
+          foreach($round in 1,2){ Bench "old$round" 'downloads/AppForge-Windows.exe'; Bench "new$round" 'smoke-publish/AppForge.exe' }
