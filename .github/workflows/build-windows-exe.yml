@@ -97,8 +97,10 @@ jobs:
             if($process.ExitCode -ne 0){throw "Selection round-trip failed: $caseCsv ($($process.ExitCode))"}
             Remove-Item $exe -Force
           }
+          $allIds = [regex]::Matches([IO.File]::ReadAllText('src/AppForgeInstaller/Program.cs'),'\bA\((\d+),"') | ForEach-Object { [int]$_.Groups[1].Value } | Sort-Object
+          if($allIds.Count -lt 163){throw 'Could not read the full catalog for the test'}
           $named = Join-Path $env:RUNNER_TEMP 'My apps (1).exe'
-          foreach($list in @('0','163','6.11.20.30.163',((0..162) -join '.'))){
+          foreach($list in @('0','163','6.11.20.30.163',($allIds -join '.'))){
             Copy-Item 'publish/AppForge.exe' $named -Force
             [IO.File]::AppendAllText($named, "`nAPPFORGE_SELECTION_V1:${list}:END`n")
             $process = Start-Process -FilePath $named -ArgumentList "--verify-selection=$($list.Replace('.',','))" -Wait -PassThru
